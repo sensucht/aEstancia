@@ -23,7 +23,6 @@
 bin/
 build/
 jogo
-highscores.bin
 
 # Precomp Headers
 *.gch
