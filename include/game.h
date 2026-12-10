@@ -6,7 +6,7 @@
 
 void initGame(GameContext *game);
 void updateGame(GameContext *game);
-void drawGame(GameContext *game);
+void drawGame(const GameContext *game);
 void closeGame(GameContext *game);
 
 //----------- Core Game and save management ------------------------------
