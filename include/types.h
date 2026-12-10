@@ -20,7 +20,7 @@
 #define FLOOR '.'
 #define DOOR 'D'
 #define CLOSET 'C'
-#define BED "B"
+#define BED 'B'
 #define SAVE 'S'
 
 // Enums used

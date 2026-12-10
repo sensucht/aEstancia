@@ -1,4 +1,5 @@
 #include "../include/game.h"
+#include "../include/map.h"
 #include "raylib.h"
 
 void initGame(GameContext *game) {
@@ -39,7 +40,7 @@ void drawGame(const GameContext *game) {
 
   switch (game->state) {
   case MENU:
-    DrawText("HAUNTED MANOR", 200, 160, 30, RED);
+    DrawText("A ESTANCIA", 200, 160, 30, RED);
     DrawText("Press ENTER to Start", 205, 230, 20, WHITE);
     break;
 
@@ -47,6 +48,7 @@ void drawGame(const GameContext *game) {
     DrawText("GAMEPLAY STATE", 20, 20, 20, GREEN);
     DrawText("Press [K] to Simulate Death", 20, 50, 16, LIGHTGRAY);
     DrawText("Press [V] to Simulate Ending", 20, 75, 16, LIGHTGRAY);
+    drawMap(game->activeMap, &game->assets, game->camera);
     break;
 
   case CUTSCENE:
@@ -71,6 +73,8 @@ void closeGame(GameContext *game) { (void)game; }
 void startNewRun(GameContext *game) {
   game->cutscene.isEnding = false;
   game->state = GAME;
+
+  initMap(game);
   // later feats: call generatemanor, initplayer, initmonster and so on here
 }
 
